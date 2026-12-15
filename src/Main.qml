@@ -755,7 +755,7 @@ ApplicationWindow {
             objectName: "cornerOsd"
             property bool shown: false
             visible: opacity > 0
-            opacity: shown && backend.hasMedia && !win.overlayShown ? 1 : 0
+            opacity: shown && backend.hasMedia && !win.controlsVisible ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 180 } }
             x: win.rightToLeft ? parent.width - width - 20 : 20
             y: 20

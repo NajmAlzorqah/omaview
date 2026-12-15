@@ -671,6 +671,14 @@ private slots:
         QVERIFY(w->backend->playing());
         QVERIFY(!find<QQuickItem>(w.get(), "progressLine")->isVisible());
 
+        auto *corner = find<QQuickItem>(w.get(), "cornerOsd");
+        QVERIFY(!corner->isVisible());
+        QTRY_VERIFY(w->backend->seekable());
+        QTest::keyClick(w->window, Qt::Key_Left);
+        auto *status = find<QQuickItem>(w.get(), "cornerStatus");
+        QTRY_VERIFY(status->property("text").toString().startsWith("00:00 / "));
+        QVERIFY(!visible());
+
         QTest::mouseMove(w->window, QPoint(100, 100));
         QTRY_VERIFY(visible());
         auto *timeline = find<QQuickItem>(w.get(), "overlayTimeline");
